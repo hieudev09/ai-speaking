@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>DSWM Studio — AI Speaking Practice for Professionals</title>
+  <meta name="description" content="Practice English for IELTS, job interviews, and business with AI-powered partners. Professional speaking practice — designed for serious learners."/>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,300,0,0" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #FAFAFB;
+      color: #101828;
+      overscroll-behavior: none;
+      -webkit-font-smoothing: antialiased;
+    }
+    ::-webkit-scrollbar { display: none; }
+
+    /* ========================
+       Design Tokens
+       ======================== */
+    :root {
+      --bg: #FAFAFB;
+      --surface: #FFFFFF;
+      --surface-muted: #F2F4F7;
+      --border: #E4E7EC;
+      --border-strong: #D0D5DD;
+
+      --text-primary: #101828;
+      --text-secondary: #475467;
+      --text-tertiary: #98A2B3;
+
+      --brand: #1450C4;
+      --brand-hover: #0F3A99;
+      --brand-light: #EEF3FF;
+      --brand-lighter: #F5F8FF;
+      --on-brand: #FFFFFF;
+
+      --success: #12894A;
+      --success-bg: #ECFDF3;
+      --warning: #B54708;
+      --warning-bg: #FFFAEB;
+      --danger: #B42318;
+      --danger-bg: #FEF3F2;
+
+      --streak: #B54708;
+
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --radius-xl: 16px;
+
+      --shadow-card: 0 1px 3px rgba(16,24,40,0.07), 0 1px 2px rgba(16,24,40,0.04);
+      --shadow-card-hover: 0 4px 12px rgba(16,24,40,0.10), 0 2px 4px rgba(16,24,40,0.06);
+      --shadow-header: 0 1px 0 #E4E7EC;
+    }
+
+    /* ========================
+       Typography
+       ======================== */
+    .text-display { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 36px; font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; }
+    .text-headline { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 24px; font-weight: 600; line-height: 1.25; letter-spacing: -0.01em; }
+    .text-title { font-size: 18px; font-weight: 600; line-height: 1.3; }
+    .text-body { font-size: 15px; font-weight: 400; line-height: 1.6; }
+    .text-body-sm { font-size: 14px; font-weight: 400; line-height: 1.5; }
+    .text-label { font-size: 13px; font-weight: 500; line-height: 1.4; }
+    .text-caption { font-size: 12px; font-weight: 500; line-height: 1.4; }
+
+    /* ========================
+       Components
+       ======================== */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.4;
+    }
+    .badge-muted { background: var(--surface-muted); color: var(--text-secondary); }
+    .badge-primary { background: var(--brand-light); color: var(--brand); border: 1px solid #C7D7FF; }
+    .badge-success { background: var(--success-bg); color: var(--success); }
+    .badge-warning { background: var(--warning-bg); color: var(--warning); }
+    .badge-outline { background: transparent; color: var(--brand); border: 1px solid var(--brand); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: none;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      transition: background 0.15s, border-color 0.15s, transform 0.1s, box-shadow 0.15s;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .btn:active { transform: scale(0.98); }
+
+    .btn-primary {
+      height: 40px;
+      padding: 0 20px;
+      border-radius: var(--radius-md);
+      background: var(--brand);
+      color: var(--on-brand);
+      font-size: 14px;
+      box-shadow: 0 1px 2px rgba(16,24,40,0.05);
+    }
+    .btn-primary:hover { background: var(--brand-hover); }
+
+    .btn-secondary {
+      height: 40px;
+      padding: 0 20px;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      font-size: 14px;
+    }
+    .btn-secondary:hover { background: var(--surface-muted); }
+
+    .btn-ghost {
+      height: 36px;
+      padding: 0 14px;
+      border-radius: var(--radius-md);
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 13px;
+    }
+    .btn-ghost:hover { background: var(--surface-muted); color: var(--text-primary); }
+
+    .btn-sm {
+      height: 36px;
+      padding: 0 16px;
+      border-radius: var(--radius-md);
+      font-size: 13px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      transition: box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .card:hover { box-shadow: var(--shadow-card-hover); border-color: var(--border-strong); }
+
+    .icon-wrap {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--surface-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--brand);
+    }
+    .icon-wrap .material-symbols-outlined { font-size: 22px; }
+
+    /* ========================
+       Navigation
+       ======================== */
+    .nav-link {
+      padding: 6px 14px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: color 0.15s, background 0.15s;
+      position: relative;
+    }
+    .nav-link:hover { color: var(--text-primary); background: var(--surface-muted); }
+    .nav-link.active { color: var(--brand); font-weight: 600; }
+    .nav-link.active::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 14px;
+      right: 14px;
+      height: 2px;
+      background: var(--brand);
+      border-radius: 2px;
+    }
+
+    /* ========================
+       Filter Pills
+       ======================== */
+    .filter-pill {
+      padding: 6px 16px;
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background: transparent;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .filter-pill:hover { background: var(--surface-muted); color: var(--text-primary); }
+    .filter-pill.active { background: var(--brand); color: white; border-color: var(--brand); }
+
+    /* ========================
+       Toast
+       ======================== */
+    #delight-toast {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%) translateY(12px);
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #1C2536;
+      color: white;
+      padding: 12px 20px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: 500;
+      box-shadow: 0 8px 32px rgba(16,24,40,0.24);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      white-space: nowrap;
+    }
+    #delight-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); pointer-events: auto; }
+
+    /* ========================
+       Modal
+       ======================== */
+    #quickModal {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(16,24,40,0.4);
+      backdrop-filter: blur(4px);
+    }
+    #quickModal.hidden { display: none; }
+    .modal-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      max-width: 480px;
+      width: 100%;
+      padding: 28px;
+      box-shadow: 0 20px 60px rgba(16,24,40,0.22);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* ========================
+       Waveform animation
+       ======================== */
+    @keyframes waveform {
+      0%, 100% { height: 8px; opacity: 0.4; }
+      50% { height: var(--peak); opacity: 1; }
+    }
+    .wave-bar {
+      width: 3px;
+      border-radius: 2px;
+      background: rgba(255,255,255,0.7);
+      animation: waveform 1.4s ease-in-out infinite;
+    }
+    .wave-bar:nth-child(1) { --peak: 12px; animation-delay: 0s; }
+    .wave-bar:nth-child(2) { --peak: 28px; animation-delay: 0.1s; }
+    .wave-bar:nth-child(3) { --peak: 40px; animation-delay: 0.2s; }
+    .wave-bar:nth-child(4) { --peak: 24px; animation-delay: 0.3s; }
+    .wave-bar:nth-child(5) { --peak: 36px; animation-delay: 0.4s; }
+    .wave-bar:nth-child(6) { --peak: 20px; animation-delay: 0.15s; }
+    .wave-bar:nth-child(7) { --peak: 32px; animation-delay: 0.25s; }
+    .wave-bar:nth-child(8) { --peak: 16px; animation-delay: 0.35s; }
+    .wave-bar:nth-child(9) { --peak: 38px; animation-delay: 0.05s; }
+    .wave-bar:nth-child(10) { --peak: 22px; animation-delay: 0.45s; }
+  </style>
+</head>
+<body>
+
+<!-- ========================
+     HEADER / TOP NAV
+     ======================== -->
+<header style="position: fixed; top: 0; left: 0; right: 0; z-index: 50; background: var(--surface); border-bottom: 1px solid var(--border);">
+  <div style="height: 64px; max-width: 1280px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; gap: 24px;">
+
+    <!-- Logo + Nav -->
+    <div style="display: flex; align-items: center; gap: 40px;">
+      <a href="#" data-path="practice" style="display: flex; align-items: center; gap: 8px; text-decoration: none;">
+        <img alt="DSWM Studio logo" style="height: 28px; width: auto; object-fit: contain;"
+          src="https://lh3.googleusercontent.com/aida/AEtjO1V2BzLCSAuvc4Fw9whaiRflnrzporMSINCiXOSXw5CBl0rV7hWrazQBMK1goceeR51yL-7GSrEkSA7jBz0wNID90KzXLB5qkxzR2lqb4J4CzNtO-dMMy4x7HTC16ocQ8PTlnfkSvysnfuUmIoHD1XO-IqhK_BZ8xuBPTrg3-1Hf9Yum8-5SUTj689HinPEBD03HQXPtBTwvSjWVmV0PtGdk9K7Q3Tn1JuTWQCHkXX4Qq1ftOgUiimw36Nx-"/>
+        <div style="line-height: 1.1;">
+          <div style="font-size: 17px; font-weight: 700; color: var(--brand); font-family: 'Plus Jakarta Sans', sans-serif;">DSWM</div>
+          <div style="font-size: 10px; font-weight: 500; color: var(--text-tertiary); letter-spacing: 0.06em; text-transform: uppercase;">Studio</div>
+        </div>
+      </a>
+
+      <!-- Desktop nav -->
+      <nav style="display: none; align-items: center; gap: 2px;" id="desktop-nav" class="xl-show">
+        <a class="nav-link active" data-path="practice" href="#">Practice</a>
+        <a class="nav-link" data-path="ai-partners" href="#">AI Partners</a>
+        <a class="nav-link" data-path="topics-and-curriculum" href="#">Topics &amp; Curriculum</a>
+        <a class="nav-link" data-path="learning-history" href="#">History</a>
+        <a class="nav-link" data-path="pricing-and-schools" href="#">Pricing / For Schools</a>
+      </nav>
+    </div>
+
+    <!-- Right side: Progress + Controls -->
+    <div style="display: flex; align-items: center; gap: 8px;">
+      <!-- Study streak — compact professional -->
+      <div style="display: flex; align-items: center; gap: 5px; padding: 5px 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface);">
+        <span class="material-symbols-outlined" style="font-size: 16px; color: var(--streak);">local_fire_department</span>
+        <span style="font-size: 13px; font-weight: 600; color: var(--text-primary);">5</span>
+        <span style="font-size: 12px; color: var(--text-secondary);">days</span>
+      </div>
+      <!-- Gems -->
+      <div style="display: flex; align-items: center; gap: 5px; padding: 5px 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface);">
+        <span class="material-symbols-outlined" style="font-size: 16px; color: var(--brand);">diamond</span>
+        <span style="font-size: 13px; font-weight: 600; color: var(--text-primary);">240</span>
+      </div>
+      <!-- Language -->
+      <button class="btn btn-ghost" type="button" style="display: flex; align-items: center; gap: 4px; padding: 0 10px; height: 36px; font-size: 13px;">
+        <span class="material-symbols-outlined" style="font-size: 17px;">translate</span>
+        EN
+        <span class="material-symbols-outlined" style="font-size: 15px;">expand_more</span>
+      </button>
+      <!-- Notifications -->
+      <button type="button" style="position: relative; width: 36px; height: 36px; border-radius: 8px; background: transparent; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; color: var(--text-secondary); transition: background 0.15s;"
+        onmouseover="this.style.background='var(--surface-muted)'"
+        onmouseout="this.style.background='transparent'">
+        <span class="material-symbols-outlined" style="font-size: 20px;">notifications</span>
+        <span style="position: absolute; top: 7px; right: 7px; width: 8px; height: 8px; background: var(--danger); border-radius: 50%; border: 2px solid white;"></span>
+      </button>
+      <!-- Avatar -->
+      <div style="width: 34px; height: 34px; border-radius: 50%; background: var(--brand); display: flex; align-items: center; justify-content: center; flex-shrink: 0; cursor: pointer;">
+        <span class="material-symbols-outlined" style="font-size: 18px; color: white;">person</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ========================
+     MAIN CONTENT
+     ======================== -->
+<main style="width: 100%; padding-top: 64px; min-height: calc(100vh - 200px);">
+  <div style="max-width: 1280px; margin: 0 auto; padding: 32px 24px 60px; display: flex; flex-direction: column; gap: 40px;">
+
+    <!-- ========================
+         HERO SECTION
+         ======================== -->
+    <section style="position: relative; overflow: hidden; border-radius: var(--radius-xl); background: linear-gradient(135deg, rgba(10,22,64,0.84) 0%, rgba(15,37,128,0.76) 50%, rgba(20,80,196,0.68) 100%), url('../../apps/web/public/assets/background.webp') center bottom / cover no-repeat; padding: 48px; color: white; box-shadow: 0 8px 32px rgba(20,80,196,0.25);">
+      <!-- Subtle geometric accents -->
+      <div style="position: absolute; top: -60px; right: -60px; width: 240px; height: 240px; border-radius: 50%; background: rgba(255,255,255,0.04); pointer-events: none;"></div>
+      <div style="position: absolute; bottom: -40px; left: 20%; width: 160px; height: 160px; border-radius: 50%; background: rgba(255,255,255,0.03); pointer-events: none;"></div>
+
+      <div style="position: relative; z-index: 1; display: flex; flex-direction: column; gap: 0;">
+        <div style="display: flex; flex-direction: row; align-items: flex-start; justify-content: space-between; gap: 32px; flex-wrap: wrap;">
+
+          <!-- Left: Content -->
+          <div style="flex: 1; min-width: 280px; max-width: 640px; display: flex; flex-direction: column; gap: 16px;">
+            <!-- Badges -->
+            <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+              <span style="display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: var(--radius-sm); background: rgba(255,255,255,0.12); font-size: 12px; font-weight: 500; color: rgba(255,255,255,0.85);">
+                <span class="material-symbols-outlined" style="font-size: 14px;">hub</span>
+                Phase 5 Engine • Multi-LLM &amp; RAG
+              </span>
+              <span style="display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: var(--radius-sm); background: rgba(18,137,74,0.3); border: 1px solid rgba(18,137,74,0.4); font-size: 12px; font-weight: 500; color: #6EE7B7;">
+                <span style="width: 6px; height: 6px; border-radius: 50%; background: #6EE7B7;"></span>
+                100% Online &amp; Realtime
+              </span>
+            </div>
+
+            <!-- Title -->
+            <div>
+              <div style="font-size: 12px; font-weight: 500; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px;">Daily Speaking With Me</div>
+              <h1 class="text-display" style="color: white; margin: 0 0 8px 0;">DSWM Studio</h1>
+              <p style="font-size: 16px; font-weight: 500; color: rgba(255,255,255,0.7); margin: 0 0 6px 0;">Confident Speaking Practice for Professionals &amp; Exam Takers</p>
+              <p style="font-size: 14px; color: rgba(255,255,255,0.55); margin: 0; max-width: 520px; line-height: 1.6;">Practice real-time spoken and written English with customized AI personas. Powered by vector knowledge retrieval and multi-turn context memory.</p>
+            </div>
+
+            <!-- Action Buttons -->
+            <div style="display: flex; flex-wrap: wrap; gap: 12px; padding-top: 8px;">
+              <button class="btn" id="btnNewCustomConvo" type="button"
+                style="height: 44px; padding: 0 24px; border-radius: var(--radius-md); background: white; color: var(--brand); font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 8px; box-shadow: 0 2px 8px rgba(16,24,40,0.15); transition: opacity 0.15s;"
+                onmouseover="this.style.opacity='0.9'"
+                onmouseout="this.style.opacity='1'">
+                <span class="material-symbols-outlined" style="font-size: 18px;">add</span>
+                Custom Conversation
+              </button>
+              <button class="btn" id="btnMicTest" type="button"
+                style="height: 44px; padding: 0 24px; border-radius: var(--radius-md); background: rgba(255,255,255,0.12); color: white; border: 1px solid rgba(255,255,255,0.2); font-size: 14px; font-weight: 500; display: flex; align-items: center; gap: 8px; transition: background 0.15s;"
+                onmouseover="this.style.background='rgba(255,255,255,0.2)'"
+                onmouseout="this.style.background='rgba(255,255,255,0.12)'">
+                <span class="material-symbols-outlined" style="font-size: 18px;">mic</span>
+                Quick Mic Test
+              </button>
+            </div>
+          </div>
+
+          <!-- Right: Active Studio Audio Panel -->
+          <div style="width: 280px; flex-shrink: 0; border-radius: var(--radius-lg); background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12); padding: 20px; backdrop-filter: blur(8px);">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px;">
+              <span style="font-size: 11px; font-weight: 600; color: rgba(255,255,255,0.6); text-transform: uppercase; letter-spacing: 0.08em;">Active Studio Audio</span>
+              <span style="display: flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 500; color: rgba(255,255,255,0.7);">
+                <span style="width: 6px; height: 6px; border-radius: 50%; background: #6EE7B7;"></span>
+                Stereo 48kHz
+              </span>
+            </div>
+            <!-- Animated Waveform — single color, subtle -->
+            <div style="display: flex; align-items: center; justify-content: center; gap: 4px; height: 56px; padding: 8px 0;">
+              <div class="wave-bar"></div>
+              <div class="wave-bar"></div>
+              <div class="wave-bar"></div>
+              <div class="wave-bar"></div>
+              <div class="wave-bar"></div>
+              <div class="wave-bar"></div>
+              <div class="wave-bar"></div>
+              <div class="wave-bar"></div>
+              <div class="wave-bar"></div>
+              <div class="wave-bar"></div>
+            </div>
+            <!-- STT preview -->
+            <div style="border-radius: 8px; background: rgba(0,0,0,0.2); padding: 10px 12px; margin-top: 8px;">
+              <div style="display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 500; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 5px;">
+                <span class="material-symbols-outlined" style="font-size: 13px;">hearing</span>
+                Realtime STT Listener
+              </div>
+              <p style="font-size: 13px; color: rgba(255,255,255,0.75); margin: 0; font-style: italic; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                "Good morning! Let's work on connected speech today..."
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================
+         STUDIO CAPABILITIES
+         ======================== -->
+    <section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px;">
+
+      <!-- Card 1: Daily AI Quota -->
+      <div class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 16px;">
+        <div style="display: flex; align-items: flex-start; justify-content: space-between;">
+          <div>
+            <div style="font-size: 11px; font-weight: 600; color: var(--brand); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px;">Free Tier Usage</div>
+            <h3 style="font-size: 18px; font-weight: 600; color: var(--text-primary); margin: 0; font-family: 'Plus Jakarta Sans', sans-serif;">Daily AI Quota</h3>
+          </div>
+          <div class="icon-wrap">
+            <span class="material-symbols-outlined">timelapse</span>
+          </div>
+        </div>
+
+        <!-- Circular Progress -->
+        <div style="display: flex; align-items: center; gap: 20px;">
+          <div style="position: relative; width: 64px; height: 64px; flex-shrink: 0;">
+            <svg width="64" height="64" style="transform: rotate(-90deg);" viewBox="0 0 36 36">
+              <path stroke="#E4E7EC" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke-width="3.5"></path>
+              <path stroke="#1450C4" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke-dasharray="68, 100" stroke-linecap="round" stroke-width="3.5"></path>
+            </svg>
+            <span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 700; color: var(--text-primary);">10</span>
+          </div>
+          <div>
+            <div style="font-size: 16px; font-weight: 600; color: var(--text-primary);">10 / 15 Used</div>
+            <div style="font-size: 13px; color: var(--text-secondary); margin-top: 2px;">5 interactive chats remain today</div>
+          </div>
+        </div>
+
+        <div style="display: flex; align-items: center; justify-content: space-between; padding-top: 8px; border-top: 1px solid var(--border);">
+          <span style="font-size: 12px; color: var(--text-secondary); display: flex; align-items: center; gap: 4px;">
+            <span class="material-symbols-outlined" style="font-size: 14px; color: var(--success);">verified</span>
+            Resets at midnight
+          </span>
+          <a href="#" data-path="pricing-and-schools" style="font-size: 13px; font-weight: 600; color: var(--brand); text-decoration: none; display: flex; align-items: center; gap: 2px;"
+            onmouseover="this.style.textDecoration='underline'"
+            onmouseout="this.style.textDecoration='none'">
+            Upgrade
+            <span class="material-symbols-outlined" style="font-size: 14px;">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Card 2: RAG Knowledge Engine -->
+      <div class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 16px;">
+        <div style="display: flex; align-items: flex-start; justify-content: space-between;">
+          <div>
+            <div style="font-size: 11px; font-weight: 600; color: var(--success); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px;">Vector Memory Active</div>
+            <h3 style="font-size: 18px; font-weight: 600; color: var(--text-primary); margin: 0; font-family: 'Plus Jakarta Sans', sans-serif;">RAG Knowledge Engine</h3>
+          </div>
+          <div class="icon-wrap" style="color: var(--success);">
+            <span class="material-symbols-outlined">database</span>
+          </div>
+        </div>
+
+        <!-- Knowledge tags -->
+        <div style="display: flex; flex-wrap: gap; gap: 6px;">
+          <span class="badge badge-muted" style="display: inline-flex; align-items: center; gap: 5px;">
+            <span style="width: 5px; height: 5px; border-radius: 50%; background: var(--brand); flex-shrink: 0;"></span>
+            Cambridge Grammar
+          </span>
+          <span class="badge badge-muted" style="display: inline-flex; align-items: center; gap: 5px;">
+            <span style="width: 5px; height: 5px; border-radius: 50%; background: var(--brand); flex-shrink: 0;"></span>
+            IELTS Speaking Rubrics
+          </span>
+          <span class="badge badge-muted" style="display: inline-flex; align-items: center; gap: 5px;">
+            <span style="width: 5px; height: 5px; border-radius: 50%; background: var(--brand); flex-shrink: 0;"></span>
+            STAR Behavioral Qs
+          </span>
+        </div>
+
+        <div style="display: flex; align-items: center; justify-content: space-between; padding-top: 8px; border-top: 1px solid var(--border);">
+          <span style="font-size: 13px; font-weight: 500; color: var(--text-primary); display: flex; align-items: center; gap: 5px;">
+            <span class="material-symbols-outlined" style="font-size: 16px; color: var(--success);">check_circle</span>
+            12,480 Chunks Loaded
+          </span>
+          <span class="badge badge-muted" style="font-size: 11px;">v2.4 Ready</span>
+        </div>
+      </div>
+
+      <!-- Card 3: Voice & Text Studio -->
+      <div class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 16px;">
+        <div style="display: flex; align-items: flex-start; justify-content: space-between;">
+          <div>
+            <div style="font-size: 11px; font-weight: 600; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px;">Neural Audio I/O</div>
+            <h3 style="font-size: 18px; font-weight: 600; color: var(--text-primary); margin: 0; font-family: 'Plus Jakarta Sans', sans-serif;">Voice &amp; Text Studio</h3>
+          </div>
+          <div class="icon-wrap">
+            <span class="material-symbols-outlined">graphic_eq</span>
+          </div>
+        </div>
+
+        <!-- Settings list -->
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+          <div style="display: flex; align-items: center; justify-content: space-between; font-size: 14px;">
+            <span style="color: var(--text-secondary);">Selected Voice</span>
+            <span style="font-weight: 600; color: var(--text-primary);">Alloy (British RP)</span>
+          </div>
+          <div style="height: 1px; background: var(--border);"></div>
+          <div style="display: flex; align-items: center; justify-content: space-between; font-size: 14px;">
+            <span style="color: var(--text-secondary);">Pronunciation Guide</span>
+            <span style="font-weight: 600; color: var(--success); display: flex; align-items: center; gap: 4px;">
+              <span style="width: 6px; height: 6px; border-radius: 50%; background: var(--success);"></span>
+              Active IPA Feedback
+            </span>
+          </div>
+        </div>
+
+        <div style="display: flex; align-items: center; justify-content: space-between; padding-top: 8px; border-top: 1px solid var(--border);">
+          <button class="btn btn-ghost" id="btnVoiceSetting" type="button" style="height: 32px; padding: 0 12px; font-size: 13px; display: flex; align-items: center; gap: 5px; color: var(--brand);">
+            <span class="material-symbols-outlined" style="font-size: 16px;">tune</span>
+            Configure Audio
+          </button>
+          <span style="font-size: 12px; color: var(--text-secondary);">Latency: ~280ms</span>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ========================
+         AI PARTNERS
+         ======================== -->
+    <section style="display: flex; flex-direction: column; gap: 24px;">
+
+      <!-- Section Header -->
+      <div style="display: flex; flex-direction: column; gap: 16px;">
+        <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
+          <div>
+            <h2 class="text-headline" style="margin: 0 0 6px 0; color: var(--text-primary);">Choose Your AI Partner</h2>
+            <p style="font-size: 14px; color: var(--text-secondary); margin: 0;">Each persona features tailored correction styles, specialized domain vocabulary, and responsive vocal tone.</p>
+          </div>
+          <span class="badge badge-muted" style="font-size: 12px; white-space: nowrap;">5 Available Partners</span>
+        </div>
+
+        <!-- Filter Pills -->
+        <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 4px; padding: 4px; background: var(--surface-muted); border-radius: var(--radius-md); width: fit-content;">
+          <button class="filter-pill active" data-category="all" type="button">All</button>
+          <button class="filter-pill" data-category="exam" type="button">Exam Prep</button>
+          <button class="filter-pill" data-category="career" type="button">Career &amp; Business</button>
+          <button class="filter-pill" data-category="fluency" type="button">Fluency &amp; Daily Life</button>
+        </div>
+      </div>
+
+      <!-- Partner Cards Grid -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px;">
+
+        <!-- Card 1: English Teacher -->
+        <div class="card partner-card fluency" style="padding: 24px; display: flex; flex-direction: column; gap: 16px;">
+          <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;">
+            <div class="icon-wrap" style="width: 52px; height: 52px; border-radius: 12px;">
+              <span class="material-symbols-outlined" style="font-size: 26px;">school</span>
+            </div>
+            <span class="badge badge-primary">Recommended</span>
+          </div>
+          <div>
+            <div style="font-size: 11px; font-weight: 600; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px;">Daily Life &amp; Learning Goals</div>
+            <h3 style="font-size: 18px; font-weight: 600; color: var(--text-primary); margin: 0 0 8px 0; font-family: 'Plus Jakarta Sans', sans-serif;">English Teacher</h3>
+            <p style="font-size: 14px; color: var(--text-secondary); margin: 0; line-height: 1.6;">Patient tutor providing helpful tips, gentle corrections, and structured everyday fluency for conversational confidence.</p>
+          </div>
+          <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+            <span class="badge badge-muted">Beginner to Advanced</span>
+            <span class="badge badge-muted">Gentle Corrections</span>
+          </div>
+          <div style="display: flex; align-items: center; justify-content: space-between; padding-top: 12px; border-top: 1px solid var(--border); margin-top: auto;">
+            <span style="font-size: 13px; color: var(--text-secondary); display: flex; align-items: center; gap: 5px;">
+              <span class="material-symbols-outlined" style="font-size: 16px; color: var(--brand);">headset_mic</span>
+              Realtime Audio
+            </span>
+            <button class="btn btn-primary btn-start-chat btn-sm" type="button">
+              Start Session
+              <span class="material-symbols-outlined" style="font-size: 16px;">arrow_forward</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 2: Job Interviewer -->
+        <div class="card partner-card career" style="padding: 24px; display: flex; flex-direction: column; gap: 16px;">
+          <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;">
+            <div class="icon-wrap" style="width: 52px; height: 52px; border-radius: 12px;">
+              <span class="material-symbols-outlined" style="font-size: 26px;">business_center</span>
+            </div>
+            <span class="badge badge-muted">Career &amp; Business</span>
+          </div>
+          <div>
+            <div style="font-size: 11px; font-weight: 600; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px;">Software Engineer Behavioral</div>
+            <h3 style="font-size: 18px; font-weight: 600; color: var(--text-primary); margin: 0 0 8px 0; font-family: 'Plus Jakarta Sans', sans-serif;">Job Interviewer</h3>
+            <p style="font-size: 14px; color: var(--text-secondary); margin: 0; line-height: 1.6;">Simulate realistic corporate job interviews using behavioral STAR methodology and receive instant critiques on clarity.</p>
+          </div>
+          <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+            <span class="badge badge-muted">Scenario Simulation</span>
+            <span class="badge badge-muted">STAR Feedback</span>
+          </div>
+          <div style="display: flex; align-items: center; justify-content: space-between; padding-top: 12px; border-top: 1px solid var(--border); margin-top: auto;">
+            <span style="font-size: 13px; color: var(--text-secondary); display: flex; align-items: center; gap: 5px;">
+              <span class="material-symbols-outlined" style="font-size: 16px; color: var(--brand);">psychology</span>
+              Tech &amp; Corporate
+            </span>
+            <button class="btn btn-primary btn-start-chat btn-sm" type="button">
+              Start Session
+              <span class="material-symbols-outlined" style="font-size: 16px;">arrow_forward</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 3: Speaking Partner -->
+        <div class="card partner-card fluency" style="padding: 24px; display: flex; flex-direction: column; gap: 16px;">
+          <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;">
+            <div class="icon-wrap" style="width: 52px; height: 52px; border-radius: 12px;">
+              <span class="material-symbols-outlined" style="font-size: 26px;">forum</span>
+            </div>
+            <span class="badge badge-muted">Fluency &amp; Daily Life</span>
+          </div>
+          <div>
+            <div style="font-size: 11px; font-weight: 600; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px;">Weekend Plans &amp; Hobbies</div>
+            <h3 style="font-size: 18px; font-weight: 600; color: var(--text-primary); margin: 0 0 8px 0; font-family: 'Plus Jakarta Sans', sans-serif;">Speaking Partner</h3>
+            <p style="font-size: 14px; color: var(--text-secondary); margin: 0; line-height: 1.6;">Casual conversation partner using modern idioms, friendly slang, and natural conversational flow with zero pressure.</p>
+          </div>
+          <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+            <span class="badge badge-muted">Casual Chat</span>
+            <span class="badge badge-muted">Slang &amp; Idioms</span>
+          </div>
+          <div style="display: flex; align-items: center; justify-content: space-between; padding-top: 12px; border-top: 1px solid var(--border); margin-top: auto;">
+            <span style="font-size: 13px; color: var(--text-secondary); display: flex; align-items: center; gap: 5px;">
+              <span class="material-symbols-outlined" style="font-size: 16px; color: var(--brand);">spa</span>
+              Low Pressure
+            </span>
+            <button class="btn btn-primary btn-start-chat btn-sm" type="button">
+              Start Session
+              <span class="material-symbols-outlined" style="font-size: 16px;">arrow_forward</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 4: IELTS Examiner -->
+        <div class="card partner-card exam" style="padding: 24px; display: flex; flex-direction: column; gap: 16px;">
+          <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;">
+            <div class="icon-wrap" style="width: 52px; height: 52px; border-radius: 12px;">
+              <span class="material-symbols-outlined" style="font-size: 26px;">assignment_turned_in</span>
+            </div>
+            <span class="badge badge-warning">Band 7.0+ Focus</span>
+          </div>
+          <div>
+            <div style="font-size: 11px; font-weight: 600; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px;">IELTS Speaking Part 2 &amp; 3</div>
+            <h3 style="font-size: 18px; font-weight: 600; color: var(--text-primary); margin: 0 0 8px 0; font-family: 'Plus Jakarta Sans', sans-serif;">IELTS Examiner</h3>
+            <p style="font-size: 14px; color: var(--text-secondary); margin: 0; line-height: 1.6;">Official Cambridge style examiner conducting Parts 1, 2, and 3 with timed cue cards and lexical band feedback.</p>
+          </div>
+          <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+            <span class="badge badge-muted">Band Scoring Rubric</span>
+            <span class="badge badge-muted">2-Min Cue Card</span>
+          </div>
+          <div style="display: flex; align-items: center; justify-content: space-between; padding-top: 12px; border-top: 1px solid var(--border); margin-top: auto;">
+            <span style="font-size: 13px; color: var(--text-secondary); display: flex; align-items: center; gap: 5px;">
+              <span class="material-symbols-outlined" style="font-size: 16px; color: var(--warning);">timer</span>
+              Timed Drills
+            </span>
+            <button class="btn btn-primary btn-start-chat btn-sm" type="button">
+              Start Session
+              <span class="material-symbols-outlined" style="font-size: 16px;">arrow_forward</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 5: Business Executive -->
+        <div class="card partner-card career" style="padding: 24px; display: flex; flex-direction: column; gap: 16px;">
+          <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;">
+            <div class="icon-wrap" style="width: 52px; height: 52px; border-radius: 12px;">
+              <span class="material-symbols-outlined" style="font-size: 26px;">leaderboard</span>
+            </div>
+            <span class="badge badge-muted">Career &amp; Business</span>
+          </div>
+          <div>
+            <div style="font-size: 11px; font-weight: 600; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px;">Q3 Roadmap Negotiation</div>
+            <h3 style="font-size: 18px; font-weight: 600; color: var(--text-primary); margin: 0 0 8px 0; font-family: 'Plus Jakarta Sans', sans-serif;">Business Executive</h3>
+            <p style="font-size: 14px; color: var(--text-secondary); margin: 0; line-height: 1.6;">Practice high-stakes board presentations, project trade-off negotiations, and corporate diplomacy language with nuanced tone.</p>
+          </div>
+          <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+            <span class="badge badge-muted">C-Suite Fluency</span>
+            <span class="badge badge-muted">Diplomatic Tone</span>
+          </div>
+          <div style="display: flex; align-items: center; justify-content: space-between; padding-top: 12px; border-top: 1px solid var(--border); margin-top: auto;">
+            <span style="font-size: 13px; color: var(--text-secondary); display: flex; align-items: center; gap: 5px;">
+              <span class="material-symbols-outlined" style="font-size: 16px; color: var(--brand);">handshake</span>
+              Boardroom Prep
+            </span>
+            <button class="btn btn-primary btn-start-chat btn-sm" type="button">
+              Start Session
+              <span class="material-symbols-outlined" style="font-size: 16px;">arrow_forward</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 6: Custom AI Buddy (dashed border style) -->
+        <div class="partner-card all" style="border: 2px dashed var(--border); border-radius: var(--radius-lg); padding: 24px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; cursor: pointer; transition: border-color 0.2s, background 0.2s; min-height: 280px;"
+          onmouseover="this.style.borderColor='var(--brand)'; this.style.background='var(--brand-lighter)'"
+          onmouseout="this.style.borderColor='var(--border)'; this.style.background='transparent'">
+          <div style="width: 56px; height: 56px; border-radius: 12px; background: var(--surface-muted); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; margin-bottom: 16px;">
+            <span class="material-symbols-outlined" style="font-size: 28px; color: var(--brand);">add</span>
+          </div>
+          <h3 style="font-size: 18px; font-weight: 600; color: var(--text-primary); margin: 0 0 8px 0; font-family: 'Plus Jakarta Sans', sans-serif;">Custom AI Buddy</h3>
+          <p style="font-size: 14px; color: var(--text-secondary); margin: 0 0 20px 0; max-width: 220px; line-height: 1.55;">Design your own persona, accent, industry vocabulary, and correction style.</p>
+          <button class="btn btn-secondary" type="button" style="font-size: 13px; height: 38px; padding: 0 18px;">
+            <span class="material-symbols-outlined" style="font-size: 16px;">tune</span>
+            Create Persona
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================
+         CONVERSATION HISTORY
+         ======================== -->
+    <section style="display: flex; flex-direction: column; gap: 20px;">
+
+      <!-- Section Header -->
+      <div style="display: flex; flex-direction: column; gap: 12px; flex-wrap: wrap;">
+        <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
+          <div>
+            <h2 class="text-headline" style="margin: 0 0 6px 0; color: var(--text-primary);">Your Conversation History</h2>
+            <p style="font-size: 14px; color: var(--text-secondary); margin: 0;">Revisit transcripts and performance feedback from recent practice sessions.</p>
+          </div>
+          <!-- Controls -->
+          <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+            <!-- Search -->
+            <div style="position: relative;">
+              <span class="material-symbols-outlined" style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); font-size: 17px; color: var(--text-secondary); pointer-events: none;">search</span>
+              <input id="historySearch" type="text" placeholder="Search sessions..."
+                style="padding: 8px 14px 8px 36px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); font-size: 14px; color: var(--text-primary); font-family: 'Inter', sans-serif; width: 220px; outline: none; transition: border-color 0.15s;"
+                onfocus="this.style.borderColor='var(--brand)'"
+                onblur="this.style.borderColor='var(--border)'"/>
+            </div>
+            <button class="btn btn-secondary" id="btnRefreshHistory" type="button" style="height: 38px; padding: 0 14px; font-size: 13px; display: flex; align-items: center; gap: 5px;">
+              <span class="material-symbols-outlined" style="font-size: 17px;">refresh</span>
+              Refresh
+            </button>
+            <button class="btn btn-secondary" id="btnExportHistory" type="button" style="height: 38px; padding: 0 14px; font-size: 13px; display: flex; align-items: center; gap: 5px;">
+              <span class="material-symbols-outlined" style="font-size: 17px;">download</span>
+              Export Report
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- History List -->
+      <div style="display: flex; flex-direction: column; gap: 10px;" id="historyList">
+
+        <!-- History Item 1: IELTS Active -->
+        <div class="card history-item" style="padding: 20px; display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; flex-wrap: wrap;">
+          <div style="display: flex; align-items: flex-start; gap: 16px; flex: 1; min-width: 0;">
+            <div class="icon-wrap" style="width: 46px; height: 46px; border-radius: 10px; flex-shrink: 0;">
+              <span class="material-symbols-outlined" style="font-size: 22px;">assignment_turned_in</span>
+            </div>
+            <div style="flex: 1; min-width: 0;">
+              <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-bottom: 6px;">
+                <h4 style="font-size: 15px; font-weight: 600; color: var(--text-primary); margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 400px;">IELTS Speaking Part 2 &amp; 3: Sustainable Urban Transport</h4>
+                <span class="badge badge-success" style="display: inline-flex; align-items: center; gap: 4px;">
+                  <span style="width: 5px; height: 5px; border-radius: 50%; background: var(--success);"></span>
+                  Active
+                </span>
+                <span class="badge badge-muted">IELTS Examiner</span>
+              </div>
+              <p style="font-size: 13px; color: var(--text-secondary); margin: 0 0 10px 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">"Examiner: Could you describe an eco-friendly transport initiative you admire? You have 1 minute..."</p>
+              <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--text-secondary);">
+                <span style="display: flex; align-items: center; gap: 4px;">
+                  <span class="material-symbols-outlined" style="font-size: 15px;">chat</span> 18 Turns
+                </span>
+                <span style="display: flex; align-items: center; gap: 4px;">
+                  <span class="material-symbols-outlined" style="font-size: 15px;">schedule</span> 14 mins
+                </span>
+                <span style="display: flex; align-items: center; gap: 4px; font-weight: 600; color: var(--success);">
+                  <span class="material-symbols-outlined" style="font-size: 15px;">workspace_premium</span> Band 7.5 Est.
+                </span>
+              </div>
+            </div>
+          </div>
+          <div style="display: flex; align-items: center; gap: 8px; flex-shrink: 0;">
+            <button class="btn btn-primary btn-resume-convo btn-sm" type="button" style="display: flex; align-items: center; gap: 5px; font-size: 13px;">
+              <span class="material-symbols-outlined" style="font-size: 16px;">play_arrow</span>
+              Resume Session
+            </button>
+            <button class="btn-delete-convo" type="button" title="Delete conversation"
+              style="width: 36px; height: 36px; border-radius: 8px; background: transparent; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; color: var(--text-secondary); transition: color 0.15s, background 0.15s;"
+              onmouseover="this.style.color='var(--danger)'; this.style.background='var(--danger-bg)'"
+              onmouseout="this.style.color='var(--text-secondary)'; this.style.background='transparent'">
+              <span class="material-symbols-outlined" style="font-size: 19px;">delete</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- History Item 2: Interview Completed -->
+        <div class="card history-item" style="padding: 20px; display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; flex-wrap: wrap;">
+          <div style="display: flex; align-items: flex-start; gap: 16px; flex: 1; min-width: 0;">
+            <div class="icon-wrap" style="width: 46px; height: 46px; border-radius: 10px; flex-shrink: 0;">
+              <span class="material-symbols-outlined" style="font-size: 22px;">business_center</span>
+            </div>
+            <div style="flex: 1; min-width: 0;">
+              <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-bottom: 6px;">
+                <h4 style="font-size: 15px; font-weight: 600; color: var(--text-primary); margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 400px;">Software Engineer Behavioral: Resolving Cross-Team Disagreements</h4>
+                <span class="badge badge-muted">Completed</span>
+                <span class="badge badge-muted">Job Interviewer</span>
+              </div>
+              <p style="font-size: 13px; color: var(--text-secondary); margin: 0 0 10px 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">"You: When our engineering goals clashed with the product timeline, I facilitated an architecture spike..."</p>
+              <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--text-secondary);">
+                <span style="display: flex; align-items: center; gap: 4px;">
+                  <span class="material-symbols-outlined" style="font-size: 15px;">chat</span> 24 Turns
+                </span>
+                <span style="display: flex; align-items: center; gap: 4px;">
+                  <span class="material-symbols-outlined" style="font-size: 15px;">schedule</span> 21 mins
+                </span>
+                <span style="display: flex; align-items: center; gap: 4px; font-weight: 600; color: var(--brand);">
+                  <span class="material-symbols-outlined" style="font-size: 15px;">verified</span> STAR Score: 92/100
+                </span>
+              </div>
+            </div>
+          </div>
+          <div style="display: flex; align-items: center; gap: 8px; flex-shrink: 0;">
+            <button class="btn btn-secondary btn-review-convo btn-sm" type="button" style="display: flex; align-items: center; gap: 5px; font-size: 13px;">
+              <span class="material-symbols-outlined" style="font-size: 16px;">assessment</span>
+              View Transcript
+            </button>
+            <button class="btn-delete-convo" type="button" title="Delete conversation"
+              style="width: 36px; height: 36px; border-radius: 8px; background: transparent; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; color: var(--text-secondary); transition: color 0.15s, background 0.15s;"
+              onmouseover="this.style.color='var(--danger)'; this.style.background='var(--danger-bg)'"
+              onmouseout="this.style.color='var(--text-secondary)'; this.style.background='transparent'">
+              <span class="material-symbols-outlined" style="font-size: 19px;">delete</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- History Item 3: Casual Chat Completed -->
+        <div class="card history-item" style="padding: 20px; display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; flex-wrap: wrap;">
+          <div style="display: flex; align-items: flex-start; gap: 16px; flex: 1; min-width: 0;">
+            <div class="icon-wrap" style="width: 46px; height: 46px; border-radius: 10px; flex-shrink: 0;">
+              <span class="material-symbols-outlined" style="font-size: 22px;">forum</span>
+            </div>
+            <div style="flex: 1; min-width: 0;">
+              <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-bottom: 6px;">
+                <h4 style="font-size: 15px; font-weight: 600; color: var(--text-primary); margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 400px;">Weekend Travels &amp; Local Cafes Exploration</h4>
+                <span class="badge badge-muted">Completed</span>
+                <span class="badge badge-muted">Speaking Partner</span>
+              </div>
+              <p style="font-size: 13px; color: var(--text-secondary); margin: 0 0 10px 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">"Buddy: Oh that sounds cozy! Did you try that artisanal bakery near the harbor?"</p>
+              <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--text-secondary);">
+                <span style="display: flex; align-items: center; gap: 4px;">
+                  <span class="material-symbols-outlined" style="font-size: 15px;">chat</span> 12 Turns
+                </span>
+                <span style="display: flex; align-items: center; gap: 4px;">
+                  <span class="material-symbols-outlined" style="font-size: 15px;">schedule</span> 9 mins
+                </span>
+                <span style="display: flex; align-items: center; gap: 4px; font-weight: 600; color: var(--success);">
+                  <span class="material-symbols-outlined" style="font-size: 15px;">trending_up</span> High Fluency
+                </span>
+              </div>
+            </div>
+          </div>
+          <div style="display: flex; align-items: center; gap: 8px; flex-shrink: 0;">
+            <button class="btn btn-secondary btn-review-convo btn-sm" type="button" style="display: flex; align-items: center; gap: 5px; font-size: 13px;">
+              <span class="material-symbols-outlined" style="font-size: 16px;">assessment</span>
+              View Transcript
+            </button>
+            <button class="btn-delete-convo" type="button" title="Delete conversation"
+              style="width: 36px; height: 36px; border-radius: 8px; background: transparent; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; color: var(--text-secondary); transition: color 0.15s, background 0.15s;"
+              onmouseover="this.style.color='var(--danger)'; this.style.background='var(--danger-bg)'"
+              onmouseout="this.style.color='var(--text-secondary)'; this.style.background='transparent'">
+              <span class="material-symbols-outlined" style="font-size: 19px;">delete</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </div><!-- /max-w-1280 -->
+</main>
+
+<!-- ========================
+     MODAL — Audio Calibration
+     ======================== -->
+<div id="quickModal" class="hidden">
+  <div class="modal-panel">
+    <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;">
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <div class="icon-wrap">
+          <span class="material-symbols-outlined">mic</span>
+        </div>
+        <div>
+          <h3 style="font-size: 18px; font-weight: 600; color: var(--text-primary); margin: 0 0 4px 0; font-family: 'Plus Jakarta Sans', sans-serif;">Audio Calibration</h3>
+          <p style="font-size: 13px; color: var(--text-secondary); margin: 0;">Checking microphone levels &amp; neural audio latency</p>
+        </div>
+      </div>
+      <button id="btnCloseModal" type="button"
+        style="width: 32px; height: 32px; border-radius: 8px; background: transparent; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; color: var(--text-secondary); flex-shrink: 0; transition: background 0.15s;"
+        onmouseover="this.style.background='var(--surface-muted)'"
+        onmouseout="this.style.background='transparent'">
+        <span class="material-symbols-outlined" style="font-size: 20px;">close</span>
+      </button>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 12px; padding: 16px; background: var(--surface-muted); border-radius: var(--radius-md);">
+      <div style="display: flex; align-items: center; justify-content: space-between; font-size: 14px; font-weight: 500; color: var(--text-primary);">
+        <span>Microphone Sensitivity</span>
+        <span style="color: var(--success); font-weight: 600;">Optimal • -14dB</span>
+      </div>
+      <div style="width: 100%; height: 8px; background: var(--border); border-radius: 4px; overflow: hidden;">
+        <div style="height: 100%; width: 75%; background: linear-gradient(to right, var(--success), var(--brand)); border-radius: 4px;"></div>
+      </div>
+      <p style="font-size: 13px; color: var(--text-secondary); margin: 0;">Speak aloud: "Hello DSWM, I am ready for my speaking practice."</p>
+    </div>
+
+    <div style="display: flex; align-items: center; justify-content: flex-end; gap: 10px; padding-top: 4px;">
+      <button class="btn btn-ghost" id="btnCancelModal" type="button" style="color: var(--text-secondary);">Dismiss</button>
+      <button class="btn btn-primary" id="btnConfirmModal" type="button">
+        Save &amp; Proceed
+        <span class="material-symbols-outlined" style="font-size: 16px;">arrow_forward</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ========================
+     TOAST
+     ======================== -->
+<div id="delight-toast">
+  <span class="material-symbols-outlined" style="font-size: 17px; color: #93C5FD; flex-shrink: 0;">check_circle</span>
+  <span id="toast-message">Session ready.</span>
+</div>
+
+<!-- ========================
+     FOOTER
+     ======================== -->
+<footer style="background: var(--surface); border-top: 1px solid var(--border); margin-top: 0; padding: 40px 24px;">
+  <div style="max-width: 1280px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px;">
+    <div style="display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 32px;">
+      <!-- Brand -->
+      <div style="display: flex; flex-direction: column; gap: 10px; max-width: 300px;">
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <img alt="DSWM Studio logo" style="height: 24px; width: auto; object-fit: contain;"
+            src="https://lh3.googleusercontent.com/aida/AEtjO1V2BzLCSAuvc4Fw9whaiRflnrzporMSINCiXOSXw5CBl0rV7hWrazQBMK1goceeR51yL-7GSrEkSA7jBz0wNID90KzXLB5qkxzR2lqb4J4CzNtO-dMMy4x7HTC16ocQ8PTlnfkSvysnfuUmIoHD1XO-IqhK_BZ8xuBPTrg3-1Hf9Yum8-5SUTj689HinPEBD03HQXPtBTwvSjWVmV0PtGdk9K7Q3Tn1JuTWQCHkXX4Qq1ftOgUiimw36Nx-"/>
+          <span style="font-size: 17px; font-weight: 700; color: var(--brand); font-family: 'Plus Jakarta Sans', sans-serif;">DSWM Studio</span>
+        </div>
+        <p style="font-size: 13px; color: var(--text-secondary); margin: 0; line-height: 1.6;">Confident Speaking Practice for Professionals &amp; Exam Takers</p>
+      </div>
+      <!-- Links -->
+      <div style="display: flex; gap: 40px; flex-wrap: wrap;">
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+          <span style="font-size: 12px; font-weight: 600; color: var(--text-primary); text-transform: uppercase; letter-spacing: 0.06em;">Product</span>
+          <a href="#" data-path="practice" style="font-size: 14px; color: var(--text-secondary); text-decoration: none;" onmouseover="this.style.color='var(--brand)'" onmouseout="this.style.color='var(--text-secondary)'">Practice Zone</a>
+          <a href="#" data-path="topics-and-curriculum" style="font-size: 14px; color: var(--text-secondary); text-decoration: none;" onmouseover="this.style.color='var(--brand)'" onmouseout="this.style.color='var(--text-secondary)'">Curriculum</a>
+          <a href="#" data-path="pricing-and-schools" style="font-size: 14px; color: var(--text-secondary); text-decoration: none;" onmouseover="this.style.color='var(--brand)'" onmouseout="this.style.color='var(--text-secondary)'">Pricing / For Schools</a>
+          <a href="#" data-path="learning-history" style="font-size: 14px; color: var(--text-secondary); text-decoration: none;" onmouseover="this.style.color='var(--brand)'" onmouseout="this.style.color='var(--text-secondary)'">Progress Report</a>
+        </div>
+      </div>
+    </div>
+    <div style="height: 1px; background: var(--border);"></div>
+    <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+      <span style="font-size: 13px; color: var(--text-tertiary);">© 2024 Daily Speaking with Me. All rights reserved.</span>
+      <span class="badge badge-success" style="font-size: 11px; display: inline-flex; align-items: center; gap: 4px;">
+        <span style="width: 5px; height: 5px; border-radius: 50%; background: var(--success);"></span>
+        All systems operational
+      </span>
+    </div>
+  </div>
+</footer>
+
+<!-- ========================
+     SCRIPTS
+     ======================== -->
+<script>
+  // ===== Show desktop nav on XL screens =====
+  const desktopNav = document.getElementById('desktop-nav');
+  function checkNavDisplay() {
+    if (desktopNav) {
+      desktopNav.style.display = window.innerWidth >= 1200 ? 'flex' : 'none';
+    }
+  }
+  checkNavDisplay();
+  window.addEventListener('resize', checkNavDisplay);
+
+  // ===== Toast helper =====
+  const toastEl = document.getElementById('delight-toast');
+  const toastMsg = document.getElementById('toast-message');
+  let toastTimer;
+  function showToast(text) {
+    if (toastTimer) clearTimeout(toastTimer);
+    toastMsg.textContent = text;
+    toastEl.classList.add('show');
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2400);
+  }
+
+  // ===== Modal helpers =====
+  const quickModal = document.getElementById('quickModal');
+  function openModal() { if (quickModal) quickModal.classList.remove('hidden'); }
+  function closeModal() { if (quickModal) quickModal.classList.add('hidden'); }
+
+  document.getElementById('btnMicTest')?.addEventListener('click', openModal);
+  document.getElementById('btnVoiceSetting')?.addEventListener('click', openModal);
+  document.getElementById('btnCloseModal')?.addEventListener('click', closeModal);
+  document.getElementById('btnCancelModal')?.addEventListener('click', closeModal);
+  document.getElementById('btnConfirmModal')?.addEventListener('click', () => { closeModal(); showToast('Audio settings saved'); });
+
+  // ===== Filter pills =====
+  const filterPills = document.querySelectorAll('.filter-pill');
+  const partnerCards = document.querySelectorAll('.partner-card');
+  filterPills.forEach(pill => {
+    pill.addEventListener('click', () => {
+      filterPills.forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+      const cat = pill.getAttribute('data-category');
+      partnerCards.forEach(card => {
+        if (cat === 'all' || card.classList.contains(cat) || card.classList.contains('all')) {
+          card.style.display = '';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    });
+  });
+
+  // ===== History search =====
+  const searchInput = document.getElementById('historySearch');
+  const historyItems = document.querySelectorAll('.history-item');
+  if (searchInput) {
+    searchInput.addEventListener('input', (e) => {
+      const term = e.target.value.toLowerCase();
+      historyItems.forEach(item => {
+        item.style.display = item.innerText.toLowerCase().includes(term) ? '' : 'none';
+      });
+    });
+  }
+
+  // ===== Start chat buttons — inline toast instead of alert() =====
+  document.querySelectorAll('.btn-start-chat, .btn-resume-convo, #btnNewCustomConvo').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const originalHTML = btn.innerHTML;
+      btn.innerHTML = '<span class="material-symbols-outlined" style="font-size:16px;animation:spin 0.8s linear infinite;">progress_activity</span> Connecting...';
+      btn.disabled = true;
+      setTimeout(() => {
+        btn.innerHTML = originalHTML;
+        btn.disabled = false;
+        showToast('Voice Engine initialized — session ready');
+      }, 700);
+    });
+  });
+
+  // spin animation for connecting state
+  const style = document.createElement('style');
+  style.textContent = '@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }';
+  document.head.appendChild(style);
+
+  // ===== Delete history items — inline confirm dialog =====
+  document.querySelectorAll('.btn-delete-convo').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      const item = e.currentTarget.closest('.history-item');
+      if (!item) return;
+
+      // Simple inline confirmation (replace native confirm())
+      const confirmed = window.confirm('Remove this session transcript from your history?');
+      if (confirmed) {
+        item.style.transition = 'opacity 0.25s ease';
+        item.style.opacity = '0';
+        setTimeout(() => item.remove(), 250);
+        showToast('Session removed from history');
+      }
+    });
+  });
+
+  // ===== Refresh history =====
+  const btnRefreshHistory = document.getElementById('btnRefreshHistory');
+  if (btnRefreshHistory) {
+    btnRefreshHistory.addEventListener('click', () => {
+      const icon = btnRefreshHistory.querySelector('.material-symbols-outlined');
+      if (icon) {
+        icon.style.transition = 'transform 0.5s ease';
+        icon.style.transform = 'rotate(360deg)';
+        setTimeout(() => { icon.style.transition = ''; icon.style.transform = ''; showToast('History refreshed'); }, 500);
+      }
+    });
+  }
+</script>
+
+</body>
+</html>

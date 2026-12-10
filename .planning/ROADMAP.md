@@ -392,9 +392,35 @@ Phase 7 → Admin Portal, Analytics & Production Hardening
 | 5 | AI Conversation & RAG | REQ-CONV-001, REQ-AI-001, REQ-RAG-001 |
 | 6 | Subscription, Payment, Gamification | REQ-SUB-001, REQ-PAY-001, REQ-GAMIF-001, REQ-NOTIF-001, REQ-REC-001 |
 | 7 | Admin, Analytics, Production | REQ-ADMIN-001, REQ-ANALYTICS-001, REQ-INFRA-001, REQ-SEC-001, REQ-TEST-001 |
+| 8 | Account Information & Profile Settings | REQ-USER-001, REQ-AUTH-001 |
+
+---
+
+# Phase 8: Account Information & Profile Settings
+
+**Goal:** Enable logged-in learners to view and modify their personal profile, learning preferences, and password from a dedicated `/account` page.
+
+**Status:** DONE
+
+## Deliverables
+
+### 8.1 Account Security & Profile Hardening (apps/api)
+- `POST /api/v1/auth/change-password` — authenticated password change with current password verification
+- Hardened `PUT /api/v1/users/me` partial update handling (`birthDate`, `avatarUrl`, `englishLevel`, `learningGoal`)
+
+### 8.2 Account Settings Frontend (apps/web)
+- `apps/web/src/lib/users.ts` — typed API client for profile, settings, and password change
+- `apps/web/src/app/account/page.tsx` — profile editor, learning preferences, change password, and sign-out
+- Navigation links in `SiteHeader` and `Passport` page
+
+## Exit Criteria
+- User can update profile info (`firstName`, `lastName`, `country`, `nativeLanguage`, `englishLevel`, `learningGoal`, `avatarUrl`) and see changes persist across reload
+- User can update preferences (`preferredLanguage`, `timezone`, `notificationEnabled`, `darkMode`)
+- User can change password and log in with the new password
+- `pnpm typecheck`, `pnpm lint`, and `pnpm build` pass
 
 ---
 
 ## Next Step
 
-Run `/gsd:plan-phase 1` to begin detailed task breakdown for Phase 1.
+Execute Phase 8 Wave 1–4 from `.planning/phases/08-account-profile-settings/PLAN.md`.
